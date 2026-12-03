@@ -1,0 +1,19 @@
+# React
+node_modules/
+dist/
+.env
+.env.local
+
+# Java / Maven
+target/
+*.class
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
