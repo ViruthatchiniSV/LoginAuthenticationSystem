@@ -27,6 +27,8 @@ body {
   box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
 }
 
+
+
 .auth-card h1 {
   text-align: center;
   color: #12305a;
@@ -142,4 +144,24 @@ body {
   .auth-card {
     padding: 25px 20px;
   }
+}
+
+.google-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: white;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.google-btn:hover {
+    background: #f5f5f5;
 }

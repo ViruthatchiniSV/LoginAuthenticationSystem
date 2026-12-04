@@ -1,9 +1,13 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { loginUser } from "../services/authService";
 import "./Login.css";
 
 export default function Login() {
+
+    const navigate = useNavigate();
+
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
@@ -11,12 +15,15 @@ export default function Login() {
 
     const handleLogin = async (e) => {
         e.preventDefault();
+
         setError("");
         setLoading(true);
 
         try {
             await loginUser(email, password);
-            alert("Login successful!");
+
+            navigate("/dashboard");
+
         } catch (error) {
             setError(
                 error.response?.data?.message ||
@@ -25,6 +32,11 @@ export default function Login() {
         } finally {
             setLoading(false);
         }
+    };
+
+    const handleGoogleLogin = () => {
+        window.location.href =
+            "http://localhost:8080/oauth2/authorization/google";
     };
 
     return (
@@ -46,6 +58,7 @@ export default function Login() {
 
                 <form onSubmit={handleLogin}>
 
+                    {/* Email */}
                     <div className="input-group">
                         <label>Email Address</label>
                         <input
@@ -57,6 +70,7 @@ export default function Login() {
                         />
                     </div>
 
+                    {/* Password */}
                     <div className="input-group">
                         <label>Password</label>
                         <input
@@ -68,10 +82,7 @@ export default function Login() {
                         />
                     </div>
 
-                    {error && (
-                        <p className="error-message">{error}</p>
-                    )}
-
+                    {/* Login Button */}
                     <button
                         type="submit"
                         className="login-button"
@@ -80,8 +91,35 @@ export default function Login() {
                         {loading ? "Signing in..." : "Login"}
                     </button>
 
+                    {/* Error Message */}
+                    {error && (
+                        <p className="error-message">
+                            {error}
+                        </p>
+                    )}
+
+                                        {/* OR Divider */}
+                    <div className="or-divider">
+                        <span>OR</span>
+                    </div>
+
+                    {/* Google Login Button */}
+                    <button
+                        type="button"
+                        onClick={handleGoogleLogin}
+                        className="google-btn"
+                    >
+                        <img
+                            src="https://www.google.com/favicon.ico"
+                            alt="Google"
+                            width="20"
+                        />
+                        Sign in with Google
+                    </button>
+
                 </form>
 
+                {/* Signup Link */}
                 <p className="signup-text">
                     Don't have an account?
                     <a href="/signup"> Sign up</a>
